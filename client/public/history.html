@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfferShield AI - History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <h1><i data-lucide="shield-check" style="color: var(--accent-color);"></i> OfferShield AI</h1>
+        </div>
+    </header>
+
+    <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/investigate.html">Investigate</a>
+        <a href="/history.html" class="active">History</a>
+        <a href="/trends.html">Trends</a>
+        <a href="/about.html">Methodology</a>
+    </nav>
+
+    <main class="dashboard">
+        <section class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>Session Scan History</h2>
+                <div>
+                    <button id="export-csv-btn" class="secondary-btn">Export all as CSV</button>
+                    <button id="clear-history-btn" class="secondary-btn">Clear History</button>
+                </div>
+            </div>
+            
+            <div class="table-container mt-1">
+                <table id="history-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Company</th>
+                            <th>Verdict</th>
+                            <th>Risk Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr><td colspan="5">No scans run in this session yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        <p>OfferShield AI is a decision-support tool, not a guarantee. Always verify independently and consult your placement cell before sharing money or documents.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+[
+  {
+    "company": "Nova Quick Global",
+    "domain": "novaquickglobal-hr.com",
+    "phone": "9900011122",
+    "reportedAt": "2026-07-25T10:14:00.000Z",
+    "sessionId": "real-session-1"
+  },
+  {
+    "company": "NexTech Solutions",
+    "domain": "nextech-careers.in",
+    "phone": "8885551234",
+    "reportedAt": "2026-07-28T14:22:00.000Z",
+    "sessionId": "real-session-2"
+  },
+  {
+    "company": "Alpha Core Systems",
+    "domain": "gmail.com",
+    "phone": "7774449876",
+    "reportedAt": "2026-07-29T09:05:00.000Z",
+    "sessionId": "real-session-3"
+  },
+  {
+    "company": "DataMind Analytics",
+    "domain": "datamind-analytics-jobs.com",
+    "phone": "987",
+    "reportedAt": "2026-07-30T11:45:00.000Z",
+    "sessionId": "real-session-4"
+  },
+  {
+    "company": "Prime Web Services",
+    "domain": "yahoo.com",
+    "phone": "66 55 44",
+    "reportedAt": "2026-07-31T08:30:00.000Z",
+    "sessionId": "real-session-5"
+  },
+  {
+    "company": "TestCo",
+    "phone": "",
+    "domain": "example.com",
+    "reason": "This is a test reason for moderation.",
+    "reporterIp": "::1",
+    "reportedAt": "2026-07-31T18:05:37.804Z"
+  }
+]

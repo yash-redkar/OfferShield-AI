@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfferShield AI - Methodology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <h1><i data-lucide="shield-check" style="color: var(--accent-color);"></i> OfferShield AI</h1>
+        </div>
+    </header>
+
+    <nav class="top-nav">
+        <a href="/">Home</a>
+        <a href="/investigate.html">Investigate</a>
+        <a href="/history.html">History</a>
+        <a href="/trends.html">Trends</a>
+        <a href="/about.html" class="active">Methodology</a>
+    </nav>
+
+    <main class="dashboard">
+        <section class="panel">
+            <h2>How OfferShield AI Works</h2>
+            
+            <h3 class="mt-2">1. Network-Match Check</h3>
+            <p>Before analyzing the text of an offer, OfferShield AI checks the extracted Company Name, Phone Number, and Email Domain against a live, crowdsourced database of previously reported scams. If there's an exact match, the offer is instantly flagged as High Risk, preventing repeat scammers from finding a second victim.</p>
+
+            <h3 class="mt-2">2. Rule Engine</h3>
+            <p>If no network match is found, the tool scans the offer text for common red flags using a weighted rule engine:</p>
+            <ul>
+                <li><strong>Payment Requests (High Weight):</strong> Mentions of "registration fees", "security deposits", or upfront payments. Real internships never ask you to pay them.</li>
+                <li><strong>Artificial Urgency:</strong> Pressuring tactics like "respond immediately" or "within 2 hours" meant to bypass critical thinking.</li>
+                <li><strong>Suspicious Claims:</strong> Promises of "guaranteed selection" or "no interview required."</li>
+                <li><strong>Domain Spoofing:</strong> Emails coming from a lookalike domain (e.g. `gmaill.com`) or a domain that does not match the company name.</li>
+                <li><strong>Free Email Providers:</strong> Using generic providers like Gmail or Yahoo instead of a corporate domain.</li>
+            </ul>
+
+            <h3 class="mt-2">3. Limitations & Disclaimers</h3>
+            <p><strong>Rule-based detection can miss novel scam wording.</strong> This application is a decision-support tool, not a guarantee. Scammers constantly evolve their tactics to bypass filters. A "Safe" verdict means no known red flags were detected, but you must still verify the offer independently. Always consult your college placement cell before sharing any money, sensitive documents, or personal information.</p>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        <p>OfferShield AI is a decision-support tool, not a guarantee. Always verify independently and consult your placement cell before sharing money or documents.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

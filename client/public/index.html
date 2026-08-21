@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfferShield AI - Catch Fake Internship Offers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <h1><i data-lucide="shield-check" style="color: var(--accent-color);"></i> OfferShield AI</h1>
+        </div>
+    </header>
+
+    <nav class="top-nav">
+        <a href="/" class="active">Home</a>
+        <a href="/investigate.html">Investigate</a>
+        <a href="/history.html">History</a>
+        <a href="/trends.html">Trends</a>
+        <a href="/about.html">Methodology</a>
+    </nav>
+
+    <main class="dashboard home-dashboard">
+        <section class="panel text-center hero">
+            <h2>Catch fake internship offers before they cost you money</h2>
+            <p class="hero-text">
+                OfferShield AI cross-references your internship or job offer against a live, crowd-sourced database of known scams. 
+                If it's a new scam, our rule engine and AI instantly analyze the text for red flags—like upfront "registration fees," artificial urgency, and suspicious claims.
+            </p>
+            <a href="/investigate.html" class="primary-btn hero-btn">Start an Investigation</a>
+        </section>
+
+        <section class="panel trending-scams">
+            <h3>Trending Reported Scams This Week</h3>
+            <div id="trending-list" class="scam-list">
+                <p>Loading trending scams...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        <p>OfferShield AI is a decision-support tool, not a guarantee. Always verify independently and consult your placement cell before sharing money or documents.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

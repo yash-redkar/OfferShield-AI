@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfferShield AI - Fake Internship Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo">
+        <h1>
+          <i data-lucide="shield-check" style="color: var(--accent-color)"></i>
+          OfferShield AI
+        </h1>
+        <span class="case-number">CASE NO. <span id="case-id">---</span></span>
+      </div>
+      <div class="date-display" id="current-date"></div>
+    </header>
+
+    <nav class="top-nav">
+      <a href="/">Home</a>
+      <a href="/investigate.html" class="active">Investigate</a>
+      <a href="/history.html">History</a>
+      <a href="/trends.html">Trends</a>
+      <a href="/about.html">Methodology</a>
+    </nav>
+
+    <div
+      id="global-error-banner"
+      class="error-banner"
+      style="display: none"
+    ></div>
+
+    <div class="disclaimer-banner">
+      <strong>Notice:</strong> OfferShield AI is a decision-support tool, not
+      legal advice. Always independently verify offers and consult your
+      placement cell before sharing money or sensitive documents.
+    </div>
+
+    <!-- Report confirmation modal -->
+    <div id="report-modal" class="modal-backdrop" style="display: none">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="report-modal-title"
+      >
+        <h3 id="report-modal-title">Confirm Report to Network Database</h3>
+        <div class="modal-body">
+          <p class="muted-note">
+            Reports are reviewed and used to warn other users. Misuse may lead
+            to temporary blocking from reporting. Provide a short reason (helps
+            moderators).
+          </p>
+          <label for="report-reason">Reason (optional, 20-500 chars)</label>
+          <textarea
+            id="report-reason"
+            placeholder="Explain briefly why you believe this is a scam..."
+          ></textarea>
+          <div style="margin-top: 0.75rem">
+            <input type="checkbox" id="report-confirm-check" />
+            <label for="report-confirm-check"
+              >I confirm I have verified this and understand this flags the
+              entity for others</label
+            >
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="report-cancel-btn" class="btn secondary-btn">
+            Cancel
+          </button>
+          <button id="report-confirm-btn" class="btn danger-btn">
+            Confirm Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="dashboard investigate-dashboard">
+      <section class="input-panel panel">
+        <h2>New Investigation</h2>
+        <form id="scan-form">
+          <div class="form-group">
+            <label for="company">Company Name (Optional)</label>
+            <input
+              type="text"
+              id="company"
+              placeholder="e.g. Nova Quick Global"
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="phone">Sender Phone (Optional)</label>
+              <input type="text" id="phone" placeholder="e.g. 9900011122" />
+            </div>
+            <div class="form-group half">
+              <label for="email">Sender Email (Optional)</label>
+              <input type="email" id="email" placeholder="e.g. hr@gmail.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="offer-text">Offer Letter Text or PDF *</label>
+            <textarea
+              id="offer-text"
+              rows="8"
+              placeholder="Paste the offer email or message here..."
+            ></textarea>
+            <div class="file-upload-wrapper">
+              <span class="or-divider">OR</span>
+              <input type="file" id="offer-pdf" accept="application/pdf" />
+            </div>
+          </div>
+          <button type="submit" class="btn primary-btn" id="scan-btn">
+            Run Audit
+          </button>
+        </form>
+      </section>
+
+      <section
+        class="results-panel panel"
+        id="results-panel"
+        style="display: none"
+      >
+        <div class="verdict-banner" id="verdict-banner">
+          <div class="verdict-info">
+            <h2 id="verdict-title">ANALYZING...</h2>
+            <div class="score-display" id="score-display"></div>
+            <div class="meta-display">
+              <span id="source-type-display"></span> •
+              <span id="powered-by-display"></span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="risk-chart" width="80" height="80"></canvas>
+          </div>
+        </div>
+
+        <div
+          class="network-match-banner"
+          id="network-match-banner"
+          style="display: none"
+        >
+          <strong>NETWORK MATCH FOUND:</strong> This entity has been reported as
+          a scam by other users.
+        </div>
+
+        <div class="results-content">
+          <div class="extracted-data">
+            <h3>Extracted Entities</h3>
+            <table class="data-table">
+              <tbody id="extracted-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="analysis-section">
+            <h3>Text Analysis</h3>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <button
+                id="copy-text-btn"
+                class="btn secondary-btn"
+                style="width: auto; padding: 0.4rem 0.8rem"
+              >
+                Copy Text
+              </button>
+              <span class="muted-note"
+                >(Review the parsed/pasted text and highlighted phrases
+                below)</span
+              >
+            </div>
+            <div class="highlighted-text" id="highlighted-text">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="ai-explanation-section">
+            <h3>AI Explanation</h3>
+            <div
+              id="ai-explanation"
+              class="panel"
+              style="
+                padding: 1rem;
+                margin-bottom: 1rem;
+                background: transparent;
+                border: none;
+              "
+            >
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="flags-section" id="flags-section">
+            <h3>Identified Flags</h3>
+            <ul class="flags-list" id="flags-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div class="steps-section" id="steps-section">
+            <h3>Recommended Action</h3>
+            <ul class="steps-list" id="steps-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div class="actions-section">
+            <button class="btn danger-btn" id="report-btn">
+              Report to Network DB
+            </button>
+            <button class="btn secondary-btn" id="reset-btn">New Audit</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="global-footer">
+      <p>
+        OfferShield AI is a decision-support tool, not a guarantee. Always
+        verify independently and consult your placement cell before sharing
+        money or documents.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
